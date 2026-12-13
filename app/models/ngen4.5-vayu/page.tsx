@@ -33,7 +33,7 @@ const specs = [
 const prices = [
   { label: 'Input', value: '$3.65', unit: 'per 1M tokens' },
   { label: 'Output', value: '$11.35', unit: 'per 1M tokens' },
-  { label: 'Cached input', value: '—', unit: 'Not included in standard pricing' },
+  { label: 'Cached input', value: '$1.10', unit: 'per 1M tokens (30% of input)' },
 ]
 
 const capabilityGroups = [

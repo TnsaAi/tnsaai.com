@@ -28,6 +28,10 @@ export default function Footer() {
             <ul className="space-y-3">
               <li><Link href="/models" className="text-sm text-gray-500 hover:text-black transition-colors">Model Index</Link></li>
               <li><Link href="/models/ngen4.5-vayu" className="text-sm text-gray-500 hover:text-black transition-colors">NGen-4.5 Vayu</Link></li>
+              <li><Link href="/models/ngen4.5-anu" className="text-sm text-gray-500 hover:text-black transition-colors">NGen-4.5 Anu</Link></li>
+              <li><Link href="/models/ngen4.5-kana" className="text-sm text-gray-500 hover:text-black transition-colors">NGen-4.5 Kana</Link></li>
+              <li><Link href="/models/ngen4.5-agni" className="text-sm text-gray-500 hover:text-black transition-colors">NGen-4.5 Agni</Link></li>
+              <li><Link href="/models/ngen4.5-ira" className="text-sm text-gray-500 hover:text-black transition-colors">NGen-4.5 Ira</Link></li>
               <li><Link href="/models/ngen4.3-pro" className="text-sm text-gray-500 hover:text-black transition-colors">NGen-4.3 Pro</Link></li>
               <li><Link href="/models/ngen4.1-pro" className="text-sm text-gray-500 hover:text-black transition-colors">NGen-4.1 Pro</Link></li>
               <li><Link href="/models/ngen4.1" className="text-sm text-gray-500 hover:text-black transition-colors">NGen-4.1</Link></li>
