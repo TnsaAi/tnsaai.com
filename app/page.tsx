@@ -14,36 +14,40 @@ const heroCard = {
 
 const sideCards = [
   {
-    title: 'NGen-4.1',
-    label: 'Frontier Model',
-    href: '/models/ngen4.1',
-    image: '/model-images/ngen4.1.png',
+    title: 'NGen-4.5 Agni',
+    label: 'Preview Model',
+    href: '/models/ngen4.5-agni',
+    image: '/model-images/ngen4.5-agni-preview.svg',
   },
   {
-    title: 'Introducing NGen-4',
-    label: 'Flagship Model',
-    href: '/models/ngen4',
-    image: '/model-images/ngen4.png',
+    title: 'NGen-4.5 Ira',
+    label: 'Preview Model',
+    href: '/models/ngen4.5-ira',
+    image: '/model-images/ngen4.5-ira-preview.svg',
   },
 ]
 
 const secondaryCards = [
   {
-    title: 'NGen-4 Pro',
-    label: 'Research',
-    href: '/models/ngen4-pro',
-    image: '/model-images/ngen4-pro.png',
+    title: 'NGen-4.5 Anu',
+    label: 'Mini Model',
+    href: '/models/ngen4.5-anu',
+    image: '/model-images/ngen4.5-anu-preview.svg',
   },
   {
-    title: 'NGen-4 Mini',
-    label: 'Model',
-    href: '/models/ngen4-mini',
-    image: '/model-images/ngen4-mini.png',
+    title: 'NGen-4.5 Kana',
+    label: 'Lite Model',
+    href: '/models/ngen4.5-kana',
+    image: '/model-images/ngen4.5-kana-preview.svg',
   },
 ]
 
 const modelList = [
   { title: 'NGen-4.5 Vayu', label: 'Flagship Model', href: '/models/ngen4.5-vayu', image: '/model-images/ngen4.5-vayu-preview.svg' },
+  { title: 'NGen-4.5 Anu', label: 'Mini Model', href: '/models/ngen4.5-anu', image: '/model-images/ngen4.5-anu-preview.svg' },
+  { title: 'NGen-4.5 Kana', label: 'Lite Model', href: '/models/ngen4.5-kana', image: '/model-images/ngen4.5-kana-preview.svg' },
+  { title: 'NGen-4.5 Agni', label: 'Preview Model', href: '/models/ngen4.5-agni', image: '/model-images/ngen4.5-agni-preview.svg' },
+  { title: 'NGen-4.5 Ira', label: 'Preview Model', href: '/models/ngen4.5-ira', image: '/model-images/ngen4.5-ira-preview.svg' },
   { title: 'NGen-4.3 Pro', label: 'Frontier Model', href: '/models/ngen4.3-pro', image: '/model-images/ngen4.3-pro-preview.svg' },
   { title: 'NGenSTT V2 Indic', label: 'Speech-to-Text Model', href: '/models/ngenstt-v2-indic', image: '/model-images/ngenstt-v2-indic.svg' },
   { title: 'NGen-4.1 Pro', label: 'Frontier Model', href: '/models/ngen4.1-pro', image: '/model-images/ngen4.1-pro.png' },
@@ -194,7 +198,7 @@ export default function Home() {
 
       <section className="bg-white pb-24 pt-4">
         <div className="mx-auto max-w-[920px] px-5">
-          {/* Hero Row: NGen-4 (large) + NGen-4.1 Pro & 4.1 (right side) */}
+          {/* Hero Row: NGen-4.5 Vayu (large) + NGen-4.5 Agni & Ira (right side) */}
           <div className="grid gap-6 md:grid-cols-[1.35fr_1fr] md:items-start">
             <Link href={heroCard.href} className="group block">
               <div className="relative aspect-[1.12/1] overflow-hidden rounded-lg bg-gray-100">
@@ -208,7 +212,7 @@ export default function Home() {
               {sideCards.map((card) => (
                 <Link key={card.title} href={card.href} className="group block">
                   <div className="relative aspect-[2/1] overflow-hidden rounded-lg bg-gray-100">
-                    <Image src={card.image} alt={card.title} fill quality={100} className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(min-width: 1024px) 420px, (min-width: 768px) 42vw, calc(100vw - 40px)" />
+                    <Image src={card.image} alt={card.title} fill quality={100} unoptimized={card.image.endsWith('.svg')} className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(min-width: 1024px) 420px, (min-width: 768px) 42vw, calc(100vw - 40px)" />
                   </div>
                   <h3 className="mt-3 text-[24px] font-normal leading-tight text-black">{card.title}</h3>
                   <span className="mt-1 inline-flex rounded-full bg-gray-100 px-2 py-0.5 text-[8px] text-black">{card.label}</span>
@@ -217,12 +221,12 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Secondary Row: NGen-4 Pro & 4 Mini — horizontal layout */}
+          {/* Secondary Row: NGen-4.5 Anu & Kana — horizontal layout */}
           <div className="mt-10 grid gap-5 md:grid-cols-2">
             {secondaryCards.map((card) => (
               <Link key={card.title} href={card.href} className="group block">
                 <div className="relative aspect-[2/1] overflow-hidden rounded-lg bg-gray-100">
-                  <Image src={card.image} alt={card.title} fill quality={100} className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(min-width: 1024px) 420px, calc(50vw - 30px)" />
+                  <Image src={card.image} alt={card.title} fill quality={100} unoptimized={card.image.endsWith('.svg')} className="object-cover transition-transform duration-500 group-hover:scale-105" sizes="(min-width: 1024px) 420px, calc(50vw - 30px)" />
                 </div>
                 <h3 className="mt-3 text-[24px] font-normal leading-tight text-black">{card.title}</h3>
                 <span className="mt-1 inline-flex rounded-full bg-gray-100 px-2 py-0.5 text-[8px] text-black">{card.label}</span>

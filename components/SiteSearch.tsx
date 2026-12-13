@@ -73,7 +73,7 @@ function Thumbnail({ item }: { item: SearchItem }) {
 }
 
 /** Search in the platform.tnsaai.com style: a button that opens a command palette, with image results. */
-export function SiteSearch({ items }: { items: SearchItem[] }) {
+export function SiteSearch({ items, inverted = false }: { items: SearchItem[]; inverted?: boolean }) {
   const router = useRouter()
   const triggerRef = useRef<HTMLButtonElement>(null)
   const listRef = useRef<HTMLDivElement>(null)
@@ -175,11 +175,29 @@ export function SiteSearch({ items }: { items: SearchItem[] }) {
         type="button"
         onClick={() => setOpen(true)}
         aria-label="Search"
-        className="flex h-8 items-center gap-2 rounded-full text-[12px] text-gray-500 transition-colors hover:text-black max-md:w-8 max-md:justify-center max-md:hover:bg-gray-100 md:bg-gray-100 md:pl-3 md:pr-1.5 md:hover:bg-gray-200"
+        className={`flex h-8 items-center gap-2 rounded-full text-[12px] transition-colors max-md:w-8 max-md:justify-center md:pl-3 md:pr-1.5 ${
+          inverted
+            ? 'text-fixed-white/90 hover:text-fixed-white max-md:hover:bg-fixed-white/15 md:bg-fixed-white/15 md:hover:bg-fixed-white/25 group-hover/header:text-gray-500 group-hover/header:hover:text-black group-hover/header:max-md:hover:bg-gray-100 group-hover/header:md:bg-gray-100 group-hover/header:md:hover:bg-gray-200'
+            : 'text-gray-500 hover:text-black max-md:hover:bg-gray-100 md:bg-gray-100 md:hover:bg-gray-200'
+        }`}
       >
-        <Search className="h-4 w-4 text-black md:text-gray-500" />
+        <Search
+          className={`h-4 w-4 ${
+            inverted
+              ? 'text-fixed-white group-hover/header:text-black group-hover/header:md:text-gray-500'
+              : 'text-black md:text-gray-500'
+          }`}
+        />
         <span className="hidden md:inline">Search</span>
-        <kbd className="hidden rounded-md bg-white px-1.5 py-0.5 font-sans text-[10px] font-medium text-gray-500 md:inline">Ctrl K</kbd>
+        <kbd
+          className={`hidden rounded-md px-1.5 py-0.5 font-sans text-[10px] font-medium md:inline ${
+            inverted
+              ? 'bg-fixed-white/20 text-fixed-white group-hover/header:bg-white group-hover/header:text-gray-500'
+              : 'bg-white text-gray-500'
+          }`}
+        >
+          Ctrl K
+        </kbd>
       </button>
 
       {open ? (

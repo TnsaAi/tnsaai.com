@@ -1,13 +1,19 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
+import { Bars3Icon, ChevronDownIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { SiteSearch, type SearchItem } from '@/components/SiteSearch'
 import { SHOW_ASTRA } from '@/lib/features'
+
+const platformLinks = [
+  { name: 'API Platform', href: 'https://platform.tnsaai.com' },
+  { name: 'GensChat', href: 'https://chat.tnsaai.com' },
+  { name: 'Astra', href: '/astra' },
+]
 
 const navigation = [
   { name: 'Models', href: '/models' },
@@ -20,6 +26,10 @@ const navigation = [
 const searchItems: SearchItem[] = [
   // Models
   { name: 'NGen-4.5 Vayu', href: '/models/ngen4.5-vayu', category: 'Model', date: 'October 2026', description: 'Flagship frontier model matching NGen-4.3 Pro at 400 tokens/s. Available in India South, India Central, and US East-1.', image: '/model-images/ngen4.5-vayu-preview.svg' },
+  { name: 'NGen-4.5 Anu', href: '/models/ngen4.5-anu', category: 'Model', date: 'December 2026', description: 'Compact mini model at 120 tokens/s with 262K and 1M context options. Served from India South and India Central.', image: '/model-images/ngen4.5-anu-preview.svg' },
+  { name: 'NGen-4.5 Kana', href: '/models/ngen4.5-kana', category: 'Model', date: 'December 2026', description: 'Ultra-efficient lite model at 120 tokens/s with 262K and 1M context options. Served from India South and India Central.', image: '/model-images/ngen4.5-kana-preview.svg' },
+  { name: 'NGen-4.5 Agni', href: '/models/ngen4.5-agni', category: 'Model', date: 'December 2026', description: 'Large reasoning and agentic model at 30 tokens/s (Preview RL checkpoint). Served from India South and India Central.', image: '/model-images/ngen4.5-agni-preview.svg' },
+  { name: 'NGen-4.5 Ira', href: '/models/ngen4.5-ira', category: 'Model', date: 'December 2026', description: 'Balanced multimodal, computer-use, and coding model at ~80 tokens/s (Preview RL checkpoint). Served from India South and India Central.', image: '/model-images/ngen4.5-ira-preview.svg' },
   { name: 'NGen-4.3 Pro', href: '/models/ngen4.3-pro', category: 'Model', date: 'August 2026', description: 'Frontier agentic intelligence with a 1,048,576-token context window and 248,320-token maximum output.', image: '/model-images/ngen4.3-pro-preview.svg' },
   { name: 'NGenSTT V2 Indic', href: '/models/ngenstt-v2-indic', category: 'Model', date: 'September 2026', description: 'Our flagship Speech-to-Text model for India: 27 languages, code-mixed transcription, and three output modes.', image: '/model-images/ngenstt-v2-indic.svg' },
   { name: 'Model Index', href: '/models', category: 'Models', date: 'April 2026', description: 'Explore our full suite of foundational AI models.', image: '/model-images/ngen4.png' },
@@ -74,13 +84,13 @@ const megaMenus = {
       { name: 'NGen 4', href: '/models/ngen4' },
       { name: 'NGen 4 Pro', href: '/models/ngen4-pro' },
     ],
-    sideTitle: 'Latest Models',
+    sideTitle: 'NGen 4.5 Series',
     sideLinks: [
-      { name: 'NGenSTT V2 Indic', href: '/models/ngenstt-v2-indic' },
-      { name: 'NGen-4-K2-1T', href: '/models/ngen4-k2-1t' },
-      { name: 'NGen 4 Blaze', href: '/models/ngen4-blaze' },
-      { name: 'NGen 4 Flash', href: '/models/ngen4-flash' },
-      { name: 'IGen 1 Image', href: '/models/igen-1-image' },
+      { name: 'NGen 4.5 Vayu', href: '/models/ngen4.5-vayu' },
+      { name: 'NGen 4.5 Anu', href: '/models/ngen4.5-anu' },
+      { name: 'NGen 4.5 Kana', href: '/models/ngen4.5-kana' },
+      { name: 'NGen 4.5 Agni', href: '/models/ngen4.5-agni' },
+      { name: 'NGen 4.5 Ira', href: '/models/ngen4.5-ira' },
     ],
   },
   Research: {
@@ -152,40 +162,98 @@ const megaMenus = {
 export default function Header() {
   const pathname = usePathname()
   const isAstraPage = pathname === '/astra'
+  const isCareersPage = pathname === '/company/careers'
   const [isScrolled, setIsScrolled] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [platformMenuOpen, setPlatformMenuOpen] = useState(false)
+  const [mobilePlatformOpen, setMobilePlatformOpen] = useState(false)
+  const platformMenuRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    const updateHeader = () => setIsScrolled(window.scrollY > 24)
+    const updateHeader = () => {
+      const threshold = isCareersPage ? window.innerHeight * 0.78 : 24
+      setIsScrolled(window.scrollY > threshold)
+    }
 
     updateHeader()
     window.addEventListener('scroll', updateHeader, { passive: true })
-    return () => window.removeEventListener('scroll', updateHeader)
+    window.addEventListener('resize', updateHeader, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', updateHeader)
+      window.removeEventListener('resize', updateHeader)
+    }
+  }, [pathname, isCareersPage])
+
+  useEffect(() => {
+    setPlatformMenuOpen(false)
+    setMobilePlatformOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!platformMenuOpen) return
+
+    const handleClickOutside = (event: MouseEvent) => {
+      if (platformMenuRef.current && !platformMenuRef.current.contains(event.target as Node)) {
+        setPlatformMenuOpen(false)
+      }
+    }
+
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setPlatformMenuOpen(false)
+    }
+
+    document.addEventListener('mousedown', handleClickOutside)
+    document.addEventListener('keydown', handleEscape)
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside)
+      document.removeEventListener('keydown', handleEscape)
+    }
+  }, [platformMenuOpen])
+
+  const isTransparent = (isAstraPage || isCareersPage) && !isScrolled
+  const isCareersImage = isCareersPage && !isScrolled
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-colors duration-200 hover:bg-white ${isAstraPage && !isScrolled ? 'bg-transparent' : 'bg-white'}`}
+      className={`group/header fixed inset-x-0 top-0 z-50 transition-colors duration-200 hover:bg-white ${isTransparent ? 'bg-transparent' : 'bg-white'}`}
     >
       <div className="mx-auto flex h-12 items-center justify-between px-5 md:h-16 md:max-w-[1440px] md:justify-start md:px-8">
         <Link href="/" className="flex shrink-0 items-center" aria-label="TNSA home">
-          <Image src="/TNSA.svg" alt="TNSA" width={55} height={17} className="h-auto w-[52px] md:w-[55px] dark:invert" priority />
+          <Image
+            src="/TNSA.svg"
+            alt="TNSA"
+            width={55}
+            height={17}
+            className={`h-auto w-[52px] transition-[filter] duration-200 md:w-[55px] ${
+              isCareersImage
+                ? 'brightness-0 invert group-hover/header:brightness-100 group-hover/header:invert-0 group-hover/header:dark:invert'
+                : 'dark:invert'
+            }`}
+            priority
+          />
         </Link>
 
-        <nav className="ml-12 hidden items-center gap-6 md:flex" aria-label="Primary navigation">
+        <nav className="ml-12 hidden items-center gap-7 md:flex" aria-label="Primary navigation">
           {navigation.map((item) => (
             <div
               key={item.name}
               className="group flex h-16 items-center"
             >
-              <Link href={item.href} className="text-[12px] font-normal leading-none text-black transition-colors hover:text-gray-600">
+              <Link
+                href={item.href}
+                className={`text-[14px] font-normal leading-none transition-colors ${
+                  isCareersImage
+                    ? 'text-fixed-white hover:text-fixed-white/75 group-hover/header:text-black group-hover/header:hover:text-gray-600'
+                    : 'text-black hover:text-gray-600'
+                }`}
+              >
                 {item.name}
               </Link>
 
               <div className="pointer-events-none invisible fixed inset-x-0 top-16 z-50 bg-white opacity-0 shadow-[0_18px_45px_rgba(0,0,0,0.035)] transition-opacity duration-150 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100">
                 <div className="mx-auto grid max-w-[1440px] grid-cols-[minmax(0,1fr)_360px] gap-20 px-8 pb-12 pt-8">
                   <div>
-                    <p className="mb-4 text-[12px] font-medium text-gray-500">{megaMenus[item.name as keyof typeof megaMenus].eyebrow}</p>
+                    <p className="mb-4 text-[13px] font-medium text-gray-500">{megaMenus[item.name as keyof typeof megaMenus].eyebrow}</p>
                     <div className="flex flex-col items-start gap-4">
                       {megaMenus[item.name as keyof typeof megaMenus].links.map((menuItem) => (
                         <Link key={menuItem.name} href={menuItem.href} className="text-[28px] font-normal leading-none text-black transition-colors hover:text-gray-500">
@@ -196,10 +264,10 @@ export default function Header() {
                   </div>
 
                   <div>
-                    <p className="mb-5 text-[12px] font-medium text-gray-500">{megaMenus[item.name as keyof typeof megaMenus].sideTitle}</p>
+                    <p className="mb-5 text-[13px] font-medium text-gray-500">{megaMenus[item.name as keyof typeof megaMenus].sideTitle}</p>
                     <div className="flex flex-col items-start gap-4">
                       {megaMenus[item.name as keyof typeof megaMenus].sideLinks.map((menuItem) => (
-                        <Link key={menuItem.name} href={menuItem.href} className="text-[13px] font-semibold leading-none text-black transition-colors hover:text-gray-500">
+                        <Link key={menuItem.name} href={menuItem.href} className="text-[14px] font-semibold leading-none text-black transition-colors hover:text-gray-500">
                           {menuItem.name}
                         </Link>
                       ))}
@@ -212,17 +280,58 @@ export default function Header() {
         </nav>
 
         <div className="ml-auto hidden items-center gap-3 md:flex">
-          <SiteSearch items={searchItems} />
-          <ThemeToggle />
-          <Link href="https://platform.tnsaai.com" className="flex h-8 items-center rounded-full bg-black px-4 text-[12px] font-semibold text-white transition-colors hover:bg-gray-800">
-            Platform
-          </Link>
+          <SiteSearch items={searchItems} inverted={isCareersImage} />
+          <ThemeToggle inverted={isCareersImage} />
+          <div className="relative" ref={platformMenuRef}>
+            <button
+              type="button"
+              onClick={() => setPlatformMenuOpen((open) => !open)}
+              aria-expanded={platformMenuOpen}
+              aria-haspopup="menu"
+              className={`flex h-9 min-w-[144px] items-center justify-center gap-2 rounded-full px-5 text-[14px] font-semibold transition-colors ${
+                isCareersImage
+                  ? 'bg-fixed-white text-fixed-black hover:bg-fixed-white/90 group-hover/header:bg-black group-hover/header:text-white group-hover/header:hover:bg-gray-800'
+                  : 'bg-black text-white hover:bg-gray-800'
+              }`}
+            >
+              <span>Platform</span>
+              <ChevronDownIcon
+                className={`h-3.5 w-3.5 transition-transform duration-150 ${platformMenuOpen ? 'rotate-180' : ''}`}
+              />
+            </button>
+
+            {platformMenuOpen && (
+              <div
+                role="menu"
+                className="absolute inset-x-0 top-full z-50 mt-2 w-full overflow-hidden rounded-2xl border border-gray-200 bg-white p-1.5 shadow-[0_12px_32px_rgba(0,0,0,0.08)]"
+              >
+                {platformLinks.map((item) => (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    role="menuitem"
+                    onClick={() => setPlatformMenuOpen(false)}
+                    className="flex items-center whitespace-nowrap rounded-[10px] px-3 py-2 text-[14px] font-medium text-black transition-colors hover:bg-gray-100"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
-          <SiteSearch items={searchItems} />
-          <ThemeToggle />
-          <button type="button" className="p-2 text-black" onClick={() => setMobileMenuOpen(true)} aria-label="Open menu">
+          <SiteSearch items={searchItems} inverted={isCareersImage} />
+          <ThemeToggle inverted={isCareersImage} />
+          <button
+            type="button"
+            className={`p-2 transition-colors ${
+              isCareersImage ? 'text-fixed-white group-hover/header:text-black' : 'text-black'
+            }`}
+            onClick={() => setMobileMenuOpen(true)}
+            aria-label="Open menu"
+          >
             <Bars3Icon className="h-6 w-6" />
           </button>
         </div>
@@ -239,13 +348,40 @@ export default function Header() {
             </div>
             <div className="flex flex-col gap-6">
               {navigation.map((item) => (
-                <Link key={item.name} href={item.href} className="py-2 text-[12px] font-medium text-gray-900 hover:text-gray-600" onClick={() => setMobileMenuOpen(false)}>
+                <Link key={item.name} href={item.href} className="py-2 text-[15px] font-medium text-gray-900 hover:text-gray-600" onClick={() => setMobileMenuOpen(false)}>
                   {item.name}
                 </Link>
               ))}
-              <Link href="https://platform.tnsaai.com" className="mt-2 flex h-9 items-center justify-center rounded-full bg-black px-4 text-[12px] font-semibold text-white hover:bg-gray-800" onClick={() => setMobileMenuOpen(false)}>
-                Platform
-              </Link>
+              <div className="mt-2 flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={() => setMobilePlatformOpen((open) => !open)}
+                  aria-expanded={mobilePlatformOpen}
+                  className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-black px-5 text-[14px] font-semibold text-white transition-colors hover:bg-gray-800"
+                >
+                  <span>Platform</span>
+                  <ChevronDownIcon
+                    className={`h-3.5 w-3.5 transition-transform duration-150 ${mobilePlatformOpen ? 'rotate-180' : ''}`}
+                  />
+                </button>
+                {mobilePlatformOpen && (
+                  <div className="flex w-full flex-col gap-1 rounded-2xl border border-gray-200 bg-white p-1.5">
+                    {platformLinks.map((item) => (
+                      <Link
+                        key={item.name}
+                        href={item.href}
+                        className="rounded-[10px] px-3.5 py-2.5 text-[14px] font-medium text-black transition-colors hover:bg-gray-100"
+                        onClick={() => {
+                          setMobilePlatformOpen(false)
+                          setMobileMenuOpen(false)
+                        }}
+                      >
+                        {item.name}
+                      </Link>
+                    ))}
+                  </div>
+                )}
+              </div>
             </div>
           </div>
         </div>

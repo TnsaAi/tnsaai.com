@@ -20,7 +20,7 @@ const modelImage = (file: string) => `/model-images/${file}`
 const sections: ModelSection[] = [
   {
     title: 'NGen 4.5 Series',
-    description: 'Flagship frontier intelligence at 400 tokens per second.',
+    description: 'Our NGen-4.5 model family — Vayu, Anu, Kana, Agni, and Ira — built for high-speed frontier intelligence.',
     models: [
       {
         title: 'NGen-4.5 Vayu',
@@ -28,6 +28,34 @@ const sections: ModelSection[] = [
         href: '/models/ngen4.5-vayu',
         image: '/model-images/ngen4.5-vayu-preview.svg',
         description: 'Our new flagship frontier model, matching NGen-4.3 Pro at 400 tokens/s. Available in India South, India Central, and US East-1.',
+      },
+      {
+        title: 'NGen-4.5 Anu',
+        label: 'Mini Model',
+        href: '/models/ngen4.5-anu',
+        image: '/model-images/ngen4.5-anu-preview.svg',
+        description: 'Compact mini model at 120 tokens/s with 262K and 1M context options. Served from India South and India Central.',
+      },
+      {
+        title: 'NGen-4.5 Kana',
+        label: 'Lite Model',
+        href: '/models/ngen4.5-kana',
+        image: '/model-images/ngen4.5-kana-preview.svg',
+        description: 'Ultra-efficient lite model at 120 tokens/s with 262K and 1M context options. Served from India South and India Central.',
+      },
+      {
+        title: 'NGen-4.5 Agni',
+        label: 'Preview Model',
+        href: '/models/ngen4.5-agni',
+        image: '/model-images/ngen4.5-agni-preview.svg',
+        description: 'Large reasoning and agentic model at 30 tokens/s (currently deployed as an RL Preview checkpoint). Served from India South and India Central.',
+      },
+      {
+        title: 'NGen-4.5 Ira',
+        label: 'Preview Model',
+        href: '/models/ngen4.5-ira',
+        image: '/model-images/ngen4.5-ira-preview.svg',
+        description: 'Balanced multimodal, computer-use, and coding model at ~80 tokens/s (currently deployed as an RL Preview checkpoint). Served from India South and India Central.',
       },
     ],
   },

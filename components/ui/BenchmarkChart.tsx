@@ -112,6 +112,98 @@ export const chartConfig = {
     label: "NGen-4.5 Vayu",
     color: "#2563eb",
   },
+  ngen45anu: {
+    label: "NGen-4.5 Anu",
+    color: "#2563eb",
+  },
+  ngen45kana: {
+    label: "NGen-4.5 Kana",
+    color: "#2563eb",
+  },
+  ngen45agni: {
+    label: "NGen-4.5 Agni",
+    color: "#2563eb",
+  },
+  ngen45ira: {
+    label: "NGen-4.5 Ira",
+    color: "#2563eb",
+  },
+  claude_sonnet_5: {
+    label: "Claude Sonnet 5",
+    color: "#fb923c",
+  },
+  gpt62_sol: {
+    label: "GPT-6.2 Sol",
+    color: "#10b981",
+  },
+  gemini4_neon: {
+    label: "Gemini 4 Neon",
+    color: "#06b6d4",
+  },
+  gpt6_sol: {
+    label: "GPT-6 Sol",
+    color: "#10b981",
+  },
+  gpt61_sol: {
+    label: "GPT-6.1 Sol",
+    color: "#34d399",
+  },
+  gpt62_astra: {
+    label: "GPT-6.2 Astra",
+    color: "#8b5cf6",
+  },
+  claude_fable_52: {
+    label: "Claude Fable 5.2",
+    color: "#ec4899",
+  },
+  gemini4_carbon: {
+    label: "Gemini 4 Carbon",
+    color: "#06b6d4",
+  },
+  gemini4_argon: {
+    label: "Gemini 4 Argon",
+    color: "#3b82f6",
+  },
+  kimi_k31_pro: {
+    label: "Kimi K3.1 Pro",
+    color: "#22c55e",
+  },
+  gemini31_flash_lite: {
+    label: "Gemini 3.1 Flash-Lite",
+    color: "#06b6d4",
+  },
+  claude_haiku_45: {
+    label: "Claude Haiku 4.5",
+    color: "#f97316",
+  },
+  sarvam_30b: {
+    label: "Sarvam 30B",
+    color: "#84cc16",
+  },
+  claude_haiku_55: {
+    label: "Claude Haiku 5.5",
+    color: "#f59e0b",
+  },
+  gpt6_luna: {
+    label: "GPT-6 Luna",
+    color: "#10b981",
+  },
+  gemini4_hydrogen: {
+    label: "Gemini 4 Hydrogen",
+    color: "#06b6d4",
+  },
+  claude_sonnet_46: {
+    label: "Claude Sonnet 4.6",
+    color: "#f97316",
+  },
+  claude_sonnet_55: {
+    label: "Claude Sonnet 5.5",
+    color: "#ec4899",
+  },
+  gpt_61_terra: {
+    label: "GPT-6.1 Terra",
+    color: "#8b5cf6",
+  },
   qwen38_27b: {
     label: "Qwen3.8-27B",
     color: "#8b5cf6",
@@ -411,6 +503,7 @@ export function BenchmarkBase({
   yDomain,
   footerHeadline,
   footerNote,
+  dottedKeys,
   children
 }: {
   data: any[],
@@ -421,9 +514,11 @@ export function BenchmarkBase({
   yDomain?: [number, number],
   footerHeadline?: string,
   footerNote?: string,
+  dottedKeys?: string[],
   children: React.ReactNode
 }) {
   const chartId = `benchmark-chart-${title.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase()}`
+  const dottedSet = new Set(dottedKeys ?? [])
   const seriesOrder = React.Children.toArray(children).flatMap((child) => {
     if (!React.isValidElement(child)) return []
     const dataKey = child.props?.dataKey
@@ -450,9 +545,23 @@ export function BenchmarkBase({
       },
     ])
   ) satisfies ChartConfig
-  const bars = React.Children.map(children, (child) =>
-    React.isValidElement(child) ? React.cloneElement(child as React.ReactElement<any>, { radius: [4, 4, 0, 0], maxBarSize: 34 }) : child
-  )
+  const activeDottedKeys = legendKeys.filter((key) => dottedSet.has(key))
+  const bars = React.Children.map(children, (child) => {
+    if (!React.isValidElement(child)) return child
+    const dataKey = typeof (child.props as any)?.dataKey === 'string' ? (child.props as any).dataKey : ''
+    if (dottedSet.has(dataKey)) {
+      const color = themedConfig[dataKey]?.color
+      return React.cloneElement(child as React.ReactElement<any>, {
+        radius: [4, 4, 0, 0],
+        maxBarSize: 34,
+        fill: `url(#${chartId}-dot-${dataKey})`,
+        stroke: color,
+        strokeWidth: 1.25,
+        strokeDasharray: '3 2',
+      })
+    }
+    return React.cloneElement(child as React.ReactElement<any>, { radius: [4, 4, 0, 0], maxBarSize: 34 })
+  })
 
   const downloadChart = () => {
     const container = document.getElementById(chartId)
@@ -592,12 +701,28 @@ export function BenchmarkBase({
           <p className="max-w-2xl text-xs leading-5 text-gray-500">{description}</p>
         </div>
         <ul className="flex flex-wrap gap-x-4 gap-y-1">
-          {legendKeys.map((key) => (
-            <li key={key} className="flex items-center gap-1.5 text-xs text-gray-500">
-              <span className="h-2.5 w-2.5 rounded-sm" style={{ background: themedConfig[key].color }} />
-              {themedConfig[key].label}
-            </li>
-          ))}
+          {legendKeys.map((key) => {
+            const isDotted = dottedSet.has(key)
+            const color = themedConfig[key].color
+            return (
+              <li key={key} className="flex items-center gap-1.5 text-xs text-gray-500">
+                <span
+                  className="h-2.5 w-2.5 rounded-sm"
+                  style={
+                    isDotted
+                      ? {
+                          backgroundColor: `${color}24`,
+                          backgroundImage: `radial-gradient(${color} 1px, transparent 1px)`,
+                          backgroundSize: '3px 3px',
+                          border: `1px dotted ${color}`,
+                        }
+                      : { background: color }
+                  }
+                />
+                {themedConfig[key].label}
+              </li>
+            )
+          })}
         </ul>
       </div>
 
@@ -613,6 +738,25 @@ export function BenchmarkBase({
               barGap={3}
               margin={{ top: 4, right: 0, left: 0, bottom: 0 }}
             >
+              {activeDottedKeys.length > 0 ? (
+                <defs>
+                  {activeDottedKeys.map((key) => {
+                    const color = themedConfig[key].color
+                    return (
+                      <pattern
+                        key={key}
+                        id={`${chartId}-dot-${key}`}
+                        width="6"
+                        height="6"
+                        patternUnits="userSpaceOnUse"
+                      >
+                        <rect width="6" height="6" fill={color} fillOpacity={0.14} />
+                        <circle cx="3" cy="3" r="1.4" fill={color} />
+                      </pattern>
+                    )
+                  })}
+                </defs>
+              ) : null}
               <CartesianGrid vertical={false} strokeDasharray="3 3" stroke="rgb(var(--g-200))" />
               <XAxis
                 dataKey="name"

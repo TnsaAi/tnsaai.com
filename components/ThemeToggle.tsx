@@ -42,7 +42,7 @@ export function setThemePreference(preference: Theme | 'system') {
   applyOverride(preference === 'system' || preference === systemTheme() ? null : preference)
 }
 
-export function ThemeToggle({ className = '' }: { className?: string }) {
+export function ThemeToggle({ className = '', inverted = false }: { className?: string; inverted?: boolean }) {
   const [theme, setTheme] = useState<Theme | null>(null)
 
   useEffect(() => {
@@ -72,7 +72,11 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
       onClick={toggle}
       aria-label={label}
       title={label}
-      className={`flex h-8 w-8 items-center justify-center rounded-full text-black transition-colors hover:bg-gray-100 ${className}`}
+      className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
+        inverted
+          ? 'text-fixed-white hover:bg-fixed-white/15 group-hover/header:text-black group-hover/header:hover:bg-gray-100'
+          : 'text-black hover:bg-gray-100'
+      } ${className}`}
     >
       {/* Render nothing until mounted so the server and client markup agree */}
       {theme === null ? null : isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
