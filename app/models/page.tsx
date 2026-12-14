@@ -26,7 +26,7 @@ const sections: ModelSection[] = [
         title: 'NGen-5 Ira Preview',
         label: 'Preview Model',
         href: '/models/ngen5-ira-preview',
-        image: '/model-images/ngen5-ira-preview.jpg',
+        image: '/model-images/ngen5-ira-preview.svg',
         description: 'Next-generation multimodal reasoning, software engineering, and agentic workflow model at ~80 tokens/s. Served from India South and India Central.',
       },
     ],

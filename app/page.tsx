@@ -9,7 +9,7 @@ const heroCard = {
   title: 'Introducing NGen-5 Ira Preview',
   label: 'Preview Model',
   href: '/models/ngen5-ira-preview',
-  image: '/model-images/ngen5-ira-preview.jpg',
+  image: '/model-images/ngen5-ira-preview.svg',
 }
 
 const sideCards = [
@@ -43,7 +43,7 @@ const secondaryCards = [
 ]
 
 const modelList = [
-  { title: 'NGen-5 Ira Preview', label: 'Preview Model', href: '/models/ngen5-ira-preview', image: '/model-images/ngen5-ira-preview.jpg' },
+  { title: 'NGen-5 Ira Preview', label: 'Preview Model', href: '/models/ngen5-ira-preview', image: '/model-images/ngen5-ira-preview.svg' },
   { title: 'NGen-4.7 Anu', label: 'Mini Model', href: '/models/ngen4.7-anu', image: '/model-images/ngen4.7-anu-preview.svg' },
   { title: 'NGen-4.7 Kana', label: 'Lite Model', href: '/models/ngen4.7-kana', image: '/model-images/ngen4.7-kana-preview.svg' },
   { title: 'NGen-4.5 Vayu', label: 'Flagship Model', href: '/models/ngen4.5-vayu', image: '/model-images/ngen4.5-vayu-preview.svg' },

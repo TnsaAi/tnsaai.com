@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Introducing NGen-5 Ira Preview',
     description: 'Next-generation NGen-5 multimodal reasoning, coding, and agentic automation at ~80 tokens/s with 262K and 1M context options. Available in India South and India Central.',
-    images: ['/model-images/ngen5-ira-preview.jpg'],
+    images: ['/model-images/ngen5-ira-preview.svg'],
   },
 }
 
@@ -98,7 +98,7 @@ export default function NGen5IraPreviewPage() {
 
       <section className="mx-auto max-w-[1180px] px-5 md:px-8">
         <div className="relative aspect-[16/9] overflow-hidden rounded-[28px] border border-p-border bg-p-muted">
-          <Image src="/model-images/ngen5-ira-preview.jpg" alt="NGen-5 Ira Preview launch artwork" fill priority quality={100} className="object-cover" sizes="(min-width: 1280px) 1180px, calc(100vw - 40px)" />
+          <Image src="/model-images/ngen5-ira-preview.svg" alt="NGen-5 Ira Preview launch artwork" fill priority unoptimized className="object-cover" sizes="(min-width: 1280px) 1180px, calc(100vw - 40px)" />
         </div>
       </section>
 
