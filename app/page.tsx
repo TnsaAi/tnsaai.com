@@ -6,43 +6,46 @@ import { PromptBox } from '@/components/ui/prompt-box'
 import { SHOW_ASTRA } from '@/lib/features'
 
 const heroCard = {
-  title: 'Introducing NGen-4.5 Vayu',
-  label: 'Flagship Model',
-  href: '/models/ngen4.5-vayu',
-  image: '/model-images/ngen4.5-vayu-preview.svg',
+  title: 'Introducing NGen-5 Ira Preview',
+  label: 'Preview Model',
+  href: '/models/ngen5-ira-preview',
+  image: '/model-images/ngen5-ira-preview.jpg',
 }
 
 const sideCards = [
+  {
+    title: 'NGen-4.7 Anu',
+    label: 'Mini Model',
+    href: '/models/ngen4.7-anu',
+    image: '/model-images/ngen4.7-anu-preview.svg',
+  },
+  {
+    title: 'NGen-4.7 Kana',
+    label: 'Lite Model',
+    href: '/models/ngen4.7-kana',
+    image: '/model-images/ngen4.7-kana-preview.svg',
+  },
+]
+
+const secondaryCards = [
+  {
+    title: 'NGen-4.5 Vayu',
+    label: 'Flagship Model',
+    href: '/models/ngen4.5-vayu',
+    image: '/model-images/ngen4.5-vayu-preview.svg',
+  },
   {
     title: 'NGen-4.5 Agni',
     label: 'Preview Model',
     href: '/models/ngen4.5-agni',
     image: '/model-images/ngen4.5-agni-preview.svg',
   },
-  {
-    title: 'NGen-4.5 Ira',
-    label: 'Preview Model',
-    href: '/models/ngen4.5-ira',
-    image: '/model-images/ngen4.5-ira-preview.svg',
-  },
-]
-
-const secondaryCards = [
-  {
-    title: 'NGen-4.5 Anu',
-    label: 'Mini Model',
-    href: '/models/ngen4.5-anu',
-    image: '/model-images/ngen4.5-anu-preview.svg',
-  },
-  {
-    title: 'NGen-4.5 Kana',
-    label: 'Lite Model',
-    href: '/models/ngen4.5-kana',
-    image: '/model-images/ngen4.5-kana-preview.svg',
-  },
 ]
 
 const modelList = [
+  { title: 'NGen-5 Ira Preview', label: 'Preview Model', href: '/models/ngen5-ira-preview', image: '/model-images/ngen5-ira-preview.jpg' },
+  { title: 'NGen-4.7 Anu', label: 'Mini Model', href: '/models/ngen4.7-anu', image: '/model-images/ngen4.7-anu-preview.svg' },
+  { title: 'NGen-4.7 Kana', label: 'Lite Model', href: '/models/ngen4.7-kana', image: '/model-images/ngen4.7-kana-preview.svg' },
   { title: 'NGen-4.5 Vayu', label: 'Flagship Model', href: '/models/ngen4.5-vayu', image: '/model-images/ngen4.5-vayu-preview.svg' },
   { title: 'NGen-4.5 Anu', label: 'Mini Model', href: '/models/ngen4.5-anu', image: '/model-images/ngen4.5-anu-preview.svg' },
   { title: 'NGen-4.5 Kana', label: 'Lite Model', href: '/models/ngen4.5-kana', image: '/model-images/ngen4.5-kana-preview.svg' },

@@ -25,6 +25,9 @@ const navigation = [
 
 const searchItems: SearchItem[] = [
   // Models
+  { name: 'NGen-5 Ira Preview', href: '/models/ngen5-ira-preview', category: 'Model', date: 'December 2026', description: 'Next-generation NGen-5 multimodal reasoning, coding, and agentic preview model. Served from India South and India Central.', image: '/model-images/ngen5-ira-preview.jpg' },
+  { name: 'NGen-4.7 Anu', href: '/models/ngen4.7-anu', category: 'Model', date: 'December 2026', description: 'Upgraded compact mini model at 130 tokens/s with 262K and 1M context options. Served from India South and India Central.', image: '/model-images/ngen4.7-anu-preview.svg' },
+  { name: 'NGen-4.7 Kana', href: '/models/ngen4.7-kana', category: 'Model', date: 'December 2026', description: 'Ultra-efficient lite model at 140 tokens/s with Thinking and Non-Thinking modes for coding, agents, and research.', image: '/model-images/ngen4.7-kana-preview.svg' },
   { name: 'NGen-4.5 Vayu', href: '/models/ngen4.5-vayu', category: 'Model', date: 'October 2026', description: 'Flagship frontier model matching NGen-4.3 Pro at 400 tokens/s. Available in India South, India Central, and US East-1.', image: '/model-images/ngen4.5-vayu-preview.svg' },
   { name: 'NGen-4.5 Anu', href: '/models/ngen4.5-anu', category: 'Model', date: 'December 2026', description: 'Compact mini model at 120 tokens/s with 262K and 1M context options. Served from India South and India Central.', image: '/model-images/ngen4.5-anu-preview.svg' },
   { name: 'NGen-4.5 Kana', href: '/models/ngen4.5-kana', category: 'Model', date: 'December 2026', description: 'Ultra-efficient lite model at 120 tokens/s with 262K and 1M context options. Served from India South and India Central.', image: '/model-images/ngen4.5-kana-preview.svg' },
@@ -79,10 +82,10 @@ const megaMenus = {
     eyebrow: 'Explore Models',
     links: [
       { name: 'Model Index', href: '/models' },
+      { name: 'NGen 5 Ira Preview', href: '/models/ngen5-ira-preview' },
+      { name: 'NGen 4.7 Anu', href: '/models/ngen4.7-anu' },
+      { name: 'NGen 4.7 Kana', href: '/models/ngen4.7-kana' },
       { name: 'NGen 4.5 Vayu', href: '/models/ngen4.5-vayu' },
-      { name: 'NGen 4.3 Pro', href: '/models/ngen4.3-pro' },
-      { name: 'NGen 4', href: '/models/ngen4' },
-      { name: 'NGen 4 Pro', href: '/models/ngen4-pro' },
     ],
     sideTitle: 'NGen 4.5 Series',
     sideLinks: [

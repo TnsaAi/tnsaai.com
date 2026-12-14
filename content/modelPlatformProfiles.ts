@@ -564,6 +564,132 @@ export const ngen45IraPlatformProfile = profile({
     ],
 })
 
+export const ngen5IraPreviewPlatformProfile = profile({
+    name: 'NGen-5 Ira Preview',
+    variantCount: '2',
+    reasoningTier: 'Highest',
+    speedTier: 'Fast · ~80 tokens/s',
+    inputPrice: '$4.00 / 1M input tokens',
+    cachedInputPrice: '$0.60 / 1M cached input tokens',
+    outputPrice: '$6.00 / 1M output tokens',
+    inputSupport: 'Text, image, audio, video',
+    outputSupport: 'Text',
+    overview: 'NGen-5 Ira Preview is the first preview model in our NGen-5 series, delivering next-generation multimodal reasoning, software engineering, and agentic workflow performance at ~80 tokens per second with a 262K context window (1M version available), served from India South and India Central.',
+    overviewBullets: [
+        'Output speed: around 80 tokens per second.',
+        'Context window: 256K (262,144 tokens), also available in a 1M (1,048,576 tokens) version.',
+        'Maximum output: 131,072 tokens.',
+        'Input support: text, image, audio, video. Output support: text.',
+        'Rate limits: up to 1,000 requests/minute.',
+        'Cached input pricing: $0.60 per 1M tokens (15% of input price).',
+        'Deployment status: Preview release in the NGen-5 series.',
+        'Available regions: India South, India Central.',
+    ],
+    reasoningLevels: ['Low', 'Medium', 'High', 'Extended'],
+    coreStats: [
+        { label: 'Output speed', value: '~80 tokens/s' },
+        { label: 'Context window', value: '262,144 tokens (also 1,048,576)' },
+        { label: 'Max output', value: '131,072 tokens' },
+        { label: 'Rate limit', value: '1,000 RPM' },
+    ],
+    snapshots: [
+        {
+            name: 'NGen-5 Ira Preview',
+            description: 'Preview release of NGen-5 Ira with next-generation coding, agentic, and multimodal reasoning.',
+            badge: 'Preview',
+            id: 'ngen-5-ira-preview',
+        },
+        {
+            name: 'NGen-5 Ira Preview 1M',
+            description: 'Long-context 1,048,576-token version of NGen-5 Ira Preview.',
+            id: 'ngen-5-ira-preview-1m',
+        },
+    ],
+})
+
+export const ngen47KanaPlatformProfile = profile({
+    name: 'NGen-4.7 Kana',
+    variantCount: '2',
+    reasoningTier: 'High',
+    speedTier: 'Fast · 140 tokens/s',
+    inputPrice: '$0.50 / 1M input tokens',
+    cachedInputPrice: '$0.15 / 1M cached input tokens',
+    outputPrice: '$4.00 / 1M output tokens',
+    inputSupport: 'Text, image, audio',
+    outputSupport: 'Text',
+    overview: 'NGen-4.7 Kana is our next-generation ultra-efficient lite model in the NGen-4.7 series, engineered for high-volume coding, agentic tool use, office work, deep research, and reasoning. Supports both Thinking mode and fast Non-Thinking mode, served from India South and India Central.',
+    overviewBullets: [
+        'Output speed: up to 140 tokens per second.',
+        'Context window: 256K (262,144 tokens), also available in a 1M (1,048,576 tokens) version.',
+        'Maximum output: 131,072 tokens.',
+        'Modes: Thinking mode (preserve_thinking=true) and fast Non-Thinking mode (enable_thinking=False).',
+        'Input support: text, image, audio. Output support: text.',
+        'Rate limits: up to 1,000 requests/minute.',
+        'Available regions: India South, India Central.',
+    ],
+    reasoningLevels: ['Non-Thinking', 'Low', 'Medium', 'High'],
+    coreStats: [
+        { label: 'Output speed', value: '140 tokens/s' },
+        { label: 'Context window', value: '262,144 tokens (also 1,048,576)' },
+        { label: 'Max output', value: '131,072 tokens' },
+        { label: 'Rate limit', value: '1,000 RPM' },
+    ],
+    snapshots: [
+        {
+            name: 'NGen-4.7 Kana',
+            description: 'Ultra-efficient lite model in the NGen-4.7 series with Thinking and Non-Thinking modes.',
+            badge: 'Default',
+            id: 'ngen-4.7-kana',
+        },
+        {
+            name: 'NGen-4.7 Kana 1M',
+            description: 'Long-context 1,048,576-token version of NGen-4.7 Kana.',
+            id: 'ngen-4.7-kana-1m',
+        },
+    ],
+})
+
+export const ngen47AnuPlatformProfile = profile({
+    name: 'NGen-4.7 Anu',
+    variantCount: '2',
+    reasoningTier: 'High',
+    speedTier: 'Fast · 130 tokens/s',
+    inputPrice: '$1.80 / 1M input tokens',
+    cachedInputPrice: '$0.54 / 1M cached input tokens',
+    outputPrice: '$8.00 / 1M output tokens',
+    inputSupport: 'Text, image, audio',
+    outputSupport: 'Text',
+    overview: 'NGen-4.7 Anu is our upgraded compact mini model in the NGen-4.7 series, advancing coding, reasoning, and agentic accuracy over NGen-4.5 Anu at 130 tokens per second with a 262K context window (also available in a 1M-token version), served from India South and India Central.',
+    overviewBullets: [
+        'Output speed: up to 130 tokens per second.',
+        'Context window: 256K (262,144 tokens), also available in a 1M (1,048,576 tokens) version.',
+        'Maximum output: 131,072 tokens.',
+        'Input support: text, image, audio. Output support: text.',
+        'Rate limits: up to 1,000 requests/minute.',
+        'Available regions: India South, India Central.',
+    ],
+    reasoningLevels: ['Low', 'Medium', 'High'],
+    coreStats: [
+        { label: 'Output speed', value: '130 tokens/s' },
+        { label: 'Context window', value: '262,144 tokens (also 1,048,576)' },
+        { label: 'Max output', value: '131,072 tokens' },
+        { label: 'Rate limit', value: '1,000 RPM' },
+    ],
+    snapshots: [
+        {
+            name: 'NGen-4.7 Anu',
+            description: 'Upgraded compact mini model in the NGen-4.7 series at 130 tokens per second.',
+            badge: 'Default',
+            id: 'ngen-4.7-anu',
+        },
+        {
+            name: 'NGen-4.7 Anu 1M',
+            description: 'Long-context 1,048,576-token version of NGen-4.7 Anu.',
+            id: 'ngen-4.7-anu-1m',
+        },
+    ],
+})
+
 export const ngen41PlatformProfile = profile({
     name: 'NGen-4.1',
     variantCount: '1',

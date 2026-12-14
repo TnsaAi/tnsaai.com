@@ -19,6 +19,39 @@ const modelImage = (file: string) => `/model-images/${file}`
 
 const sections: ModelSection[] = [
   {
+    title: 'NGen 5 Series',
+    description: 'Our next-generation NGen-5 model family, starting with NGen-5 Ira Preview.',
+    models: [
+      {
+        title: 'NGen-5 Ira Preview',
+        label: 'Preview Model',
+        href: '/models/ngen5-ira-preview',
+        image: '/model-images/ngen5-ira-preview.jpg',
+        description: 'Next-generation multimodal reasoning, software engineering, and agentic workflow model at ~80 tokens/s. Served from India South and India Central.',
+      },
+    ],
+  },
+  {
+    title: 'NGen 4.7 Series',
+    description: 'High-efficiency agentic intelligence built for coding, deep research, and reasoning.',
+    models: [
+      {
+        title: 'NGen-4.7 Anu',
+        label: 'Mini Model',
+        href: '/models/ngen4.7-anu',
+        image: '/model-images/ngen4.7-anu-preview.svg',
+        description: 'Upgraded compact mini model at 130 tokens/s with 262K and 1M context options. Served from India South and India Central.',
+      },
+      {
+        title: 'NGen-4.7 Kana',
+        label: 'Lite Model',
+        href: '/models/ngen4.7-kana',
+        image: '/model-images/ngen4.7-kana-preview.svg',
+        description: 'Ultra-efficient lite model at 140 tokens/s with Thinking and fast Non-Thinking modes. Served from India South and India Central.',
+      },
+    ],
+  },
+  {
     title: 'NGen 4.5 Series',
     description: 'Our NGen-4.5 model family — Vayu, Anu, Kana, Agni, and Ira — built for high-speed frontier intelligence.',
     models: [

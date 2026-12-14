@@ -128,6 +128,26 @@ export const chartConfig = {
     label: "NGen-4.5 Ira",
     color: "#2563eb",
   },
+  ngen5irapreview: {
+    label: "NGen-5 Ira Preview",
+    color: "#2563eb",
+  },
+  ngen47kana: {
+    label: "NGen-4.7 Kana",
+    color: "#2563eb",
+  },
+  ngen47anu: {
+    label: "NGen-4.7 Anu",
+    color: "#2563eb",
+  },
+  claude_opus_55: {
+    label: "Claude Opus 5.5",
+    color: "#f97316",
+  },
+  gpt63_astra: {
+    label: "GPT-6.3 Astra",
+    color: "#8b5cf6",
+  },
   claude_sonnet_5: {
     label: "Claude Sonnet 5",
     color: "#fb923c",
