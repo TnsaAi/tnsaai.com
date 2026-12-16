@@ -38,10 +38,10 @@
     "typescript": "^5"
   },
   "overrides": {
-    "katex": "$katex",
+    "katex": "^0.19.1",
     "glob": "^15.0.5",
     "minimatch": "^11.0.13",
     "rimraf": "^6.1.5",
-    "postcss": "$postcss"
+    "postcss": "^8.5.23"
   }
 }
