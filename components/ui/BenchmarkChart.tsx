@@ -540,7 +540,7 @@ export function BenchmarkBase({
   const chartId = `benchmark-chart-${title.replace(/[^a-zA-Z0-9]/g, '-').toLowerCase()}`
   const dottedSet = new Set(dottedKeys ?? [])
   const seriesOrder = React.Children.toArray(children).flatMap((child) => {
-    if (!React.isValidElement(child)) return []
+    if (!React.isValidElement<{ dataKey?: unknown }>(child)) return []
     const dataKey = child.props?.dataKey
     return typeof dataKey === 'string' ? [dataKey] : []
   })
