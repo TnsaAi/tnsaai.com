@@ -95,7 +95,8 @@ export default function NGen43ProPage() {
 
       <NGen43ModelEvaluations groups={ngen43BenchmarkGroups} />
 
-      <section className="mx-auto max-w-[1180px] border-t border-gray-100 px-5 py-24 text-center md:px-8 md:py-32">
+
+      <section className="mx-auto max-w-[1180px] px-5 py-24 text-center md:px-8 md:py-32">
         <p className="text-[11px] uppercase tracking-[0.16em] text-gray-500">Available now</p>
         <h2 className="mx-auto mt-4 max-w-[760px] text-[40px] font-normal leading-tight tracking-[-0.035em] md:text-[62px]">Put a million-token context to work.</h2>
         <Link href="https://platform.tnsaai.com" className="mt-8 inline-flex rounded-full bg-black px-6 py-3 text-[12px] text-white hover:bg-gray-800">Start building</Link>

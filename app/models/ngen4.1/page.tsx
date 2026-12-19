@@ -1,4 +1,4 @@
-'use client'
+﻿'use client'
 
 import { ModelDetailPage } from '@/components/ui/ModelDetailPage'
 import { ModelPlatformDetails } from '@/components/ui/ModelPlatformDetails'
@@ -9,7 +9,7 @@ import { BenchmarkComparisonTable, ngen41BenchmarkRows } from '@/components/ui/B
 const sections = [
     {
         title: 'Overview',
-        body: 'NGen-4.1 is the next-generation flagship model in the NGen family, delivering leading performance across knowledge, reasoning, instruction following, software engineering, and agentic benchmarks. It achieves a MMLU Pro score of 92.1%, GPQA score of 95.5%, and SWE-Bench Verified at 80.3% � representing a significant step forward in frontier-class AI capabilities.',
+        body: 'NGen-4.1 is the next-generation flagship model in the NGen family, delivering leading performance across knowledge, reasoning, instruction following, software engineering, and agentic benchmarks. It achieves a MMLU Pro score of 92.1%, GPQA score of 95.5%, and SWE-Bench Verified at 80.3% — representing a significant step forward in frontier-class AI capabilities.',
     },
     {
         title: 'Key Capabilities',
