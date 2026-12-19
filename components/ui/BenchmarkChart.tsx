@@ -140,6 +140,22 @@ export const chartConfig = {
     label: "NGen-4.7 Anu",
     color: "#2563eb",
   },
+  ngen49agni: {
+    label: "NGen-4.9 Agni",
+    color: "#2563eb",
+  },
+  claude_fable_51: {
+    label: "Claude Fable 5.1",
+    color: "#f97316",
+  },
+  gpt6_astra: {
+    label: "GPT-6 Astra",
+    color: "#10b981",
+  },
+  mistral_large_4: {
+    label: "Mistral Large 4",
+    color: "#f59e0b",
+  },
   claude_opus_55: {
     label: "Claude Opus 5.5",
     color: "#f97316",

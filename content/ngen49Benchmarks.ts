@@ -1,0 +1,65 @@
+import type { PlatformBenchmarkDataset } from '@/components/ui/PlatformBenchmarks'
+
+export const ngen49AgniBenchmarks: PlatformBenchmarkDataset = {
+  models: [
+    'Claude Fable 5.2',
+    'Claude Fable 5.1',
+    'Claude Opus 5',
+    'Claude Opus 5.5',
+    'GPT-6 Astra',
+    'GPT-6.2 Astra',
+    'GPT-6.2 Sol',
+    'Mistral Large 4',
+    'Kimi K3.1 Pro',
+  ],
+  keys: [
+    'claude_fable_52',
+    'claude_fable_51',
+    'claude_opus_5',
+    'claude_opus_55',
+    'gpt6_astra',
+    'gpt62_astra',
+    'gpt62_sol',
+    'mistral_large_4',
+    'kimi_k31_pro',
+  ],
+  groups: [
+    {
+      name: 'Coding, Agents & Reasoning',
+      rows: [
+        ['DeepSWE v1.1', 78.5, 74.3, 67.4, 68.8, 74.2, 74.1, 71.2, 68.8, 61.7, 75.5],
+        ['Terminal-Bench 4.1', 37.0, 65.8, 57.6, 65.8, 66.4, 60.1, 66.2, 61.5, 28.0, 59.7],
+        ["Agent's Last Exam (ALE v1.1)", 42.1, 46.9, null, null, 43.4, null, 47.5, null, null, 43.4],
+        ['Terminal-Bench-Science 0.1', 19.2, 74.6, 52.6, null, 63.3, 68.1, 78.6, 67.6, null, 38.1],
+        ['DeepSearchQA', 96.1, 95.0, null, 95.0, null, null, 95.0, null, null, null],
+        ['HLE Diamond', 26.2, 74.3, 60.9, 56.3, 54.6, 55.0, 66.3, 64.0, 17.0, 39.4],
+        ['Siren AgentDojo (benign pass@5)', 97.8, null, null, null, null, null, null, null, null, null],
+      ],
+    },
+    {
+      name: 'Multimodal & Multilingual',
+      rows: [
+        ['Chartography (With Python)', 82.7, 73.4, 79.6, 64.4, 89.0, 88.6, 90.7, 87.7, 21.2, 89.4],
+        ['Screenspot Pro (With Python)', 88.9, null, null, null, null, 92.7, null, null, null, null],
+        ['OSWorld v2.1', 34.0, 89.3, null, 82.1, 87.2, 79.5, 72.6, 60.5, null, 79.6],
+        ['VideoMME v2', 70.0, null, null, null, null, null, null, null, null, null],
+        ['MMMU Pro', 84.8, null, null, 89.9, 87.7, 86.9, 89.5, null, 76.4, 84.1],
+        ['Omnilingual GAIA (en)', 89.0, null, null, null, null, null, null, null, null, null],
+        ['Omnilingual GAIA (non-en)', 77.4, null, null, null, null, null, null, null, null, null],
+        ['Multiloko (with search)', 79.4, null, null, null, null, null, null, null, null, null],
+      ],
+    },
+  ],
+  sources: [
+    { model: 'NGen-4.9 Agni', source: 'TNSA internal evaluations on open benchmark subsets (xhigh reasoning configuration). Siren AgentDojo attack pass@5 = 1.1% (lower is better).' },
+    { model: 'Claude Fable 5.2', source: 'Anthropic (anthropic.com, claude.com), Agents\' Last Exam (agents-last-exam.org), Scale AI / HLE (lastexam.ai), Terminal-Bench (tbench.ai), BenchLM (benchlm.ai), and LLMLearner (llmlearner.com).' },
+    { model: 'Claude Fable 5.1', source: 'Anthropic System Card (claude.com), Terminal-Bench (tbench.ai), DataScienceDojo (datasciencedojo.com), BenchLM (benchlm.ai), and AskClash (askclash.ai).' },
+    { model: 'Claude Opus 5', source: 'Anthropic, Terminal-Bench (tbench.ai), BenchLM (benchlm.ai), LLMBenchmarks (llmbenchmarks.io), and AI Release Tracker (aireleasetracker.com).' },
+    { model: 'Claude Opus 5.5', source: 'Anthropic System Card (anthropic.com, claude.com), Agents\' Last Exam (agents-last-exam.org), Scale AI / HLE (lastexam.ai), Terminal-Bench (tbench.ai), BenchLM (benchlm.ai), and LLMLearner (llmlearner.com).' },
+    { model: 'GPT-6 Astra', source: 'OpenAI launch evaluations (soloent.ai), CoArena (coarena.ai), OpenRouter (openrouter.ai), Surge AI (surgehq.ai), BenchLM (benchlm.ai), and Mercor (mercor.com).' },
+    { model: 'GPT-6.2 Astra', source: 'Agents\' Last Exam (agents-last-exam.org), Scale AI / HLE (lastexam.ai), AtomicAgent (atomicagent.io), FutureAGI (futureagi.com), SynthorAI (synthorai.io), LLMLearner (llmlearner.com), Surge AI (surgehq.ai), and BenchLM (benchlm.ai).' },
+    { model: 'GPT-6.2 Sol', source: 'OpenAI, Terminal-Bench (tbench.ai), AtomicAgent (atomicagent.io), LLMLearner (llmlearner.com), and Surge AI (surgehq.ai).' },
+    { model: 'Mistral Large 4', source: 'Mistral AI release report (mistral.ai), Beam AI (beam.ai), Surge AI (surgehq.ai), OrcaRouter (orcarouter.ai), and LLMLeaderboard (llmleaderboard.com).' },
+    { model: 'Kimi K3.1 Pro', source: 'Moonshot AI model card (huggingface.co, deepinfra.com), Agents\' Last Exam (agents-last-exam.org), Terminal-Bench (tbench.ai), and DataCamp (datacamp.com).' },
+  ],
+}

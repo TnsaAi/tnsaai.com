@@ -1,16 +1,15 @@
-﻿'use client'
+'use client'
 
 import { ModelDetailPage } from '@/components/ui/ModelDetailPage'
 import { ModelPlatformDetails } from '@/components/ui/ModelPlatformDetails'
 import { NGen4ModelEvaluations } from '@/components/ui/NGen4ModelEvaluations'
-import { NGen4TeamSection } from '@/components/ui/NGen4TeamSection'
 import { ngen41PlatformProfile } from '@/content/modelPlatformProfiles'
 import { BenchmarkComparisonTable, ngen41BenchmarkRows } from '@/components/ui/BenchmarkComparisonTable'
 
 const sections = [
     {
         title: 'Overview',
-        body: 'NGen-4.1 is the next-generation flagship model in the NGen family, delivering leading performance across knowledge, reasoning, instruction following, software engineering, and agentic benchmarks. It achieves a MMLU Pro score of 92.1%, GPQA score of 95.5%, and SWE-Bench Verified at 80.3% — representing a significant step forward in frontier-class AI capabilities.',
+        body: 'NGen-4.1 is the next-generation flagship model in the NGen family, delivering leading performance across knowledge, reasoning, instruction following, software engineering, and agentic benchmarks. It achieves a MMLU Pro score of 92.1%, GPQA score of 95.5%, and SWE-Bench Verified at 80.3% � representing a significant step forward in frontier-class AI capabilities.',
     },
     {
         title: 'Key Capabilities',
@@ -65,7 +64,6 @@ export default function NGen41Page() {
                 <ModelPlatformDetails profile={ngen41PlatformProfile} />
                 <BenchmarkComparisonTable title="NGen-4.1 Benchmarks" description="All benchmark scores compared against GPT-5.5, Claude Opus 4.7, Gemini 3.1 Pro, and Mythos Preview." data={ngen41BenchmarkRows} highlightCol="ngen41" />
                 <NGen4ModelEvaluations model="ngen41" />
-                <NGen4TeamSection />
             </div>
         </ModelDetailPage>
     )

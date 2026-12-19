@@ -34,10 +34,12 @@ export function PlatformBenchmarks({
   primaryModel,
   primaryKey,
   dataset,
+  chartColumns = 1,
 }: {
   primaryModel: string
   primaryKey: string
   dataset?: PlatformBenchmarkDataset
+  chartColumns?: 1 | 2
 }) {
   const groups = dataset ? dataset.groups : ngen43BenchmarkGroups
   const [groupName, setGroupName] = useState<string>(groups[0].name)
@@ -55,7 +57,8 @@ export function PlatformBenchmarks({
       : (row.slice(1) as number[]).filter((_, index) => index !== HIDDEN_MODEL_INDEX),
   }))
   const seriesKeys = dataset ? [primaryKey, ...dataset.keys] : [primaryKey, ...COMPETITOR_KEYS]
-  const chartData = rows.map((row) =>
+  const chartRows = rows.filter((row) => row.scores.slice(1).some((score) => score !== null))
+  const chartData = chartRows.map((row) =>
     Object.fromEntries([
       ['name', row.name],
       ...seriesKeys.map((key, index) => [key, row.scores[index] ?? undefined]),
@@ -160,17 +163,40 @@ export function PlatformBenchmarks({
         </table>
       </div>
 
-      <BenchmarkBase
-        data={chartData}
-        title={`${group.name} benchmarks`}
-        description={`${primaryModel} against leading models. Scores are percentages; higher is better.`}
-        yAxisLabel="Score (%)"
-        dottedKeys={outOfTierCount > 0 ? seriesKeys.slice(outOfTierStart) : undefined}
-      >
-        {seriesKeys.map((key) => (
-          <Bar key={key} dataKey={key} fill={`var(--color-${key})`} />
-        ))}
-      </BenchmarkBase>
+      {chartData.length > 0 ? (
+        chartColumns === 2 && chartData.length > 3 ? (
+          <div className="space-y-6">
+            {[chartData.slice(0, Math.ceil(chartData.length / 2)), chartData.slice(Math.ceil(chartData.length / 2))].map(
+              (chunk, chunkIndex) => (
+                <BenchmarkBase
+                  key={`${group.name}-${chunkIndex}`}
+                  data={chunk}
+                  title={`${group.name} benchmarks (${chunkIndex + 1}/2)`}
+                  description={`${primaryModel} against leading models. Scores are percentages; higher is better.`}
+                  yAxisLabel="Score (%)"
+                  dottedKeys={outOfTierCount > 0 ? seriesKeys.slice(outOfTierStart) : undefined}
+                >
+                  {seriesKeys.map((key) => (
+                    <Bar key={key} dataKey={key} fill={`var(--color-${key})`} />
+                  ))}
+                </BenchmarkBase>
+              )
+            )}
+          </div>
+        ) : (
+          <BenchmarkBase
+            data={chartData}
+            title={`${group.name} benchmarks`}
+            description={`${primaryModel} against leading models. Scores are percentages; higher is better.`}
+            yAxisLabel="Score (%)"
+            dottedKeys={outOfTierCount > 0 ? seriesKeys.slice(outOfTierStart) : undefined}
+          >
+            {seriesKeys.map((key) => (
+              <Bar key={key} dataKey={key} fill={`var(--color-${key})`} />
+            ))}
+          </BenchmarkBase>
+        )
+      ) : null}
 
       {dataset?.sources && dataset.sources.length > 0 ? (
         <div className="rounded-xl border border-p-border bg-p-muted/20 p-5">

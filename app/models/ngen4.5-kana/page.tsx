@@ -5,7 +5,6 @@ import type { LucideIcon } from 'lucide-react'
 import { ArrowUpRight, Brain, Check, Minus, Zap } from 'lucide-react'
 import { isModalityList, ModalityIcons } from '@/components/ui/ModalityIcons'
 import { ModelRegions } from '@/components/ui/ModelRegions'
-import { NGen4TeamSection } from '@/components/ui/NGen4TeamSection'
 import { PlatformBenchmarks } from '@/components/ui/PlatformBenchmarks'
 import { ngen45KanaPlatformProfile as profile } from '@/content/modelPlatformProfiles'
 import { ngen45KanaBenchmarks } from '@/content/ngen45Benchmarks'
@@ -206,15 +205,6 @@ export default function NGen45KanaPage() {
         </div>
       </section>
 
-      <section className="border-t border-p-border">
-        <div className="mx-auto max-w-[1180px] px-5 py-24 md:px-8">
-          <div className="mb-12 text-center">
-            <Eyebrow>The team</Eyebrow>
-            <h2 className="mt-4 text-[32px] font-medium tracking-tight md:text-[44px]">Built at TNSA.</h2>
-          </div>
-          <NGen4TeamSection tone="platform" />
-        </div>
-      </section>
 
       <section className="border-t border-p-border">
         <div className="mx-auto max-w-[1180px] px-5 py-24 text-center md:px-8 md:py-32">

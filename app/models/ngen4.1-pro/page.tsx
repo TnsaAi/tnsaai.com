@@ -3,7 +3,6 @@
 import { ModelDetailPage } from '@/components/ui/ModelDetailPage'
 import { ModelPlatformDetails } from '@/components/ui/ModelPlatformDetails'
 import { NGen4ModelEvaluations } from '@/components/ui/NGen4ModelEvaluations'
-import { NGen4TeamSection } from '@/components/ui/NGen4TeamSection'
 import { ngen41ProPlatformProfile } from '@/content/modelPlatformProfiles'
 import { BenchmarkComparisonTable, ngen41ProBenchmarkRows } from '@/components/ui/BenchmarkComparisonTable'
 
@@ -65,7 +64,6 @@ export default function NGen41ProPage() {
                 <ModelPlatformDetails profile={ngen41ProPlatformProfile} />
                 <BenchmarkComparisonTable data={ngen41ProBenchmarkRows} highlightCol="ngen41pro" />
                 <NGen4ModelEvaluations model="ngen41pro" />
-                <NGen4TeamSection />
             </div>
         </ModelDetailPage>
     )

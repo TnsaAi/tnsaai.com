@@ -32,6 +32,19 @@ const sections: ModelSection[] = [
     ],
   },
   {
+    title: 'NGen 4.9 Series',
+    description: 'High-capability agentic reasoning, coding, multimodal, and multilingual intelligence.',
+    models: [
+      {
+        title: 'NGen-4.9 Agni',
+        label: 'Reasoning Model',
+        href: '/models/ngen4.9-agni',
+        image: '/model-images/ngen4.9-agni-preview.svg',
+        description: 'Agentic coding, multimodal vision, and multilingual reasoning model at ~60 tokens/s with 262K and 1M context options. Served from India South and India Central.',
+      },
+    ],
+  },
+  {
     title: 'NGen 4.7 Series',
     description: 'High-efficiency agentic intelligence built for coding, deep research, and reasoning.',
     models: [

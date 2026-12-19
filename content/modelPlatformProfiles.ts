@@ -690,6 +690,48 @@ export const ngen47AnuPlatformProfile = profile({
     ],
 })
 
+export const ngen49AgniPlatformProfile = profile({
+    name: 'NGen-4.9 Agni',
+    variantCount: '2',
+    reasoningTier: 'Highest',
+    speedTier: 'Fast · ~60 tokens/s',
+    inputPrice: '$6.00 / 1M input tokens',
+    cachedInputPrice: '$0.90 / 1M cached input tokens',
+    outputPrice: '$14.00 / 1M output tokens',
+    inputSupport: 'Text, image, audio, video',
+    outputSupport: 'Text',
+    overview: 'NGen-4.9 Agni is our next-generation agentic reasoning, software engineering, and multimodal model in the NGen-4.9 series — delivering strong DeepSWE coding, automation, multimodal vision, multilingual QA, and agent security at ~60 tokens per second with a 262K context window (1M version available), served from India South and India Central.',
+    overviewBullets: [
+        'Output speed: around 60 tokens per second.',
+        'Context window: 256K (262,144 tokens), also available in a 1M (1,048,576 tokens) version.',
+        'Maximum output: 131,072 tokens.',
+        'Input support: text, image, audio, video. Output support: text.',
+        'Rate limits: up to 1,000 requests/minute.',
+        'Cached input pricing: $0.90 per 1M tokens (15% of input price).',
+        'Available regions: India South, India Central.',
+    ],
+    reasoningLevels: ['Low', 'Medium', 'High', 'Extended'],
+    coreStats: [
+        { label: 'Output speed', value: '~60 tokens/s' },
+        { label: 'Context window', value: '262,144 tokens (also 1,048,576)' },
+        { label: 'Max output', value: '131,072 tokens' },
+        { label: 'Rate limit', value: '1,000 RPM' },
+    ],
+    snapshots: [
+        {
+            name: 'NGen-4.9 Agni',
+            description: 'Agentic reasoning, coding, and multimodal model in the NGen-4.9 series.',
+            badge: 'Default',
+            id: 'ngen-4.9-agni',
+        },
+        {
+            name: 'NGen-4.9 Agni 1M',
+            description: 'Long-context 1,048,576-token version of NGen-4.9 Agni.',
+            id: 'ngen-4.9-agni-1m',
+        },
+    ],
+})
+
 export const ngen41PlatformProfile = profile({
     name: 'NGen-4.1',
     variantCount: '1',

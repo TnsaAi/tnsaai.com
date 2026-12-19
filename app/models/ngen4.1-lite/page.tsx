@@ -3,7 +3,6 @@
 import { ModelDetailPage } from '@/components/ui/ModelDetailPage'
 import { ModelPlatformDetails } from '@/components/ui/ModelPlatformDetails'
 import { NGen4ModelEvaluations } from '@/components/ui/NGen4ModelEvaluations'
-import { NGen4TeamSection } from '@/components/ui/NGen4TeamSection'
 import { ngen41LitePlatformProfile } from '@/content/modelPlatformProfiles'
 
 const sections = [
@@ -63,7 +62,6 @@ export default function NGen41LitePage() {
             <div className="space-y-12">
                 <ModelPlatformDetails profile={ngen41LitePlatformProfile} />
                 <NGen4ModelEvaluations model="ngen41lite" />
-                <NGen4TeamSection />
             </div>
         </ModelDetailPage>
     )

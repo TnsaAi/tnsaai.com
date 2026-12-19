@@ -6,7 +6,6 @@ import { ModalityIcons } from '@/components/ui/ModalityIcons'
 import { ModelRegions } from '@/components/ui/ModelRegions'
 import { NGen43BenchmarkTable } from '@/components/ui/NGen43BenchmarkTable'
 import { NGen43ModelEvaluations } from '@/components/ui/NGen43ModelEvaluations'
-import { NGen4TeamSection } from '@/components/ui/NGen4TeamSection'
 import { ngen43ProPlatformProfile } from '@/content/modelPlatformProfiles'
 import { ngen43BenchmarkGroups } from '@/content/ngen43Benchmarks'
 
@@ -96,15 +95,7 @@ export default function NGen43ProPage() {
 
       <NGen43ModelEvaluations groups={ngen43BenchmarkGroups} />
 
-      <section className="mx-auto max-w-[1180px] border-t border-gray-100 px-5 py-20 md:px-8 md:py-24">
-        <div className="mb-12 text-center">
-          <p className="text-[11px] uppercase tracking-[0.16em] text-gray-500">The team</p>
-          <h2 className="mt-4 text-[36px] font-normal tracking-[-0.035em] md:text-[48px]">Built at TNSA.</h2>
-        </div>
-        <NGen4TeamSection />
-      </section>
-
-      <section className="mx-auto max-w-[1180px] px-5 py-24 text-center md:px-8 md:py-32">
+      <section className="mx-auto max-w-[1180px] border-t border-gray-100 px-5 py-24 text-center md:px-8 md:py-32">
         <p className="text-[11px] uppercase tracking-[0.16em] text-gray-500">Available now</p>
         <h2 className="mx-auto mt-4 max-w-[760px] text-[40px] font-normal leading-tight tracking-[-0.035em] md:text-[62px]">Put a million-token context to work.</h2>
         <Link href="https://platform.tnsaai.com" className="mt-8 inline-flex rounded-full bg-black px-6 py-3 text-[12px] text-white hover:bg-gray-800">Start building</Link>
